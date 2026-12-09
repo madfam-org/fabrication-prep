@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "product": "fabrication-prep",
+  "service": "fabrication-prep",
+  "owner": "fabrication-prep",
+  "coverage": "partial",
+  "source_revision": "833f26772c8f1236a1cca4604298774558d3f505",
+  "observed_at": "2026-12-09T13:18:26+00:00",
+  "capabilities": [
+    {
+      "id": "profiles",
+      "label": "Consultar perfiles de fabricación",
+      "job": "Enumerar los perfiles disponibles para preparar un trabajo de fabricación.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/833f26772c8f1236a1cca4604298774558d3f505/fabrication_prep/api.py",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /v1/profiles",
+          "action": "read",
+          "access": "service_credential",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/833f26772c8f1236a1cca4604298774558d3f505/fabrication_prep/api.py"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "slice-job-status",
+      "label": "Revisar un trabajo de laminado",
+      "job": "Consultar el estado de un trabajo por identificador con la autorización correspondiente.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/833f26772c8f1236a1cca4604298774558d3f505/fabrication_prep/api.py",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /v1/slice-jobs/{job_id}",
+          "action": "read",
+          "access": "service_credential",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/833f26772c8f1236a1cca4604298774558d3f505/fabrication_prep/api.py"
+        }
+      ],
+      "offers": []
+    }
+  ]
+}
