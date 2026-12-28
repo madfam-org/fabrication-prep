@@ -4,16 +4,16 @@
   "service": "fabrication-prep",
   "owner": "fabrication-prep",
   "coverage": "partial",
-  "source_revision": "833f26772c8f1236a1cca4604298774558d3f505",
-  "observed_at": "2026-12-09T13:18:26+00:00",
+  "source_revision": "4597f1508487302f25c0e0620ead9e38b382ca6a",
+  "observed_at": "2026-12-28T07:51:36+00:00",
   "capabilities": [
     {
       "id": "profiles",
       "label": "Consultar perfiles de fabricación",
-      "job": "Enumerar los perfiles disponibles para preparar un trabajo de fabricación.",
+      "job": "Revisar los perfiles disponibles para preparar un trabajo y la versión de OrcaSlicer del catálogo.",
       "audience": "platform_users",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/833f26772c8f1236a1cca4604298774558d3f505/fabrication_prep/api.py",
+      "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/4597f1508487302f25c0e0620ead9e38b382ca6a/fabrication_prep/api.py#L204-L207",
       "surfaces": [
         {
           "kind": "api",
@@ -21,7 +21,7 @@
           "action": "read",
           "access": "service_credential",
           "observed": "source_reviewed",
-          "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/833f26772c8f1236a1cca4604298774558d3f505/fabrication_prep/api.py"
+          "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/4597f1508487302f25c0e0620ead9e38b382ca6a/fabrication_prep/api.py#L204-L207"
         }
       ],
       "offers": []
@@ -29,10 +29,10 @@
     {
       "id": "slice-job-status",
       "label": "Revisar un trabajo de laminado",
-      "job": "Consultar el estado de un trabajo por identificador con la autorización correspondiente.",
+      "job": "Consultar por identificador el estado, los intentos y los perfiles de un trabajo propio del servicio autorizado.",
       "audience": "platform_users",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/833f26772c8f1236a1cca4604298774558d3f505/fabrication_prep/api.py",
+      "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/4597f1508487302f25c0e0620ead9e38b382ca6a/fabrication_prep/api.py#L196-L201",
       "surfaces": [
         {
           "kind": "api",
@@ -40,7 +40,45 @@
           "action": "read",
           "access": "service_credential",
           "observed": "source_reviewed",
-          "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/833f26772c8f1236a1cca4604298774558d3f505/fabrication_prep/api.py"
+          "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/4597f1508487302f25c0e0620ead9e38b382ca6a/fabrication_prep/api.py#L196-L201"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "profile-version",
+      "label": "Revisar una versión de un perfil",
+      "job": "Consultar la configuración exacta de un perfil por tipo, identificador y versión antes de solicitar un laminado.",
+      "audience": "authorized_service",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/4597f1508487302f25c0e0620ead9e38b382ca6a/fabrication_prep/api.py#L210-L215",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /v1/profiles/{kind}/{profile_id}/{version}",
+          "action": "read",
+          "access": "service_credential",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/4597f1508487302f25c0e0620ead9e38b382ca6a/fabrication_prep/api.py#L210-L215"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "slice-job-request",
+      "label": "Solicitar un laminado",
+      "job": "Enviar el modelo por referencia y los ajustes a validación para poner el trabajo en cola. Una clave de idempotencia permite repetir la misma solicitud sin duplicarla.",
+      "audience": "authorized_service",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/4597f1508487302f25c0e0620ead9e38b382ca6a/fabrication_prep/api.py#L147-L193",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "POST /v1/slice-jobs",
+          "action": "write",
+          "access": "service_credential",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/fabrication-prep/blob/4597f1508487302f25c0e0620ead9e38b382ca6a/fabrication_prep/api.py#L147-L193"
         }
       ],
       "offers": []
